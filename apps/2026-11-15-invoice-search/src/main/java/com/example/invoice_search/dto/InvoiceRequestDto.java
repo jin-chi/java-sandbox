@@ -54,7 +54,7 @@ public class InvoiceRequestDto {
     private boolean isValidPeriod() {
         if (periodFrom == null || periodTo == null)
             return true;
-        return periodTo.isAfter(periodFrom);
+        return !periodTo.isBefore(periodFrom);
     }
 
     @AssertTrue(message = "amountFrom は amountTo 以下で指定してください")
