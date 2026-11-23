@@ -3,6 +3,7 @@ package com.example.invoice_search.dto;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
@@ -11,7 +12,6 @@ import com.example.invoice_search.entity.Grade;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -32,10 +32,10 @@ public class InvoiceRequestDto {
     @Min(value = 0, message = "0以上の値を指定してください")
     private Long amountTo;
 
-    @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}$", message = "指定された値が不正です")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate periodFrom;
 
-    @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}$", message = "指定された値が不正です")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate periodTo;
 
     @Size(min = 1, max = 100, message = "1〜50文字で指定してください")
@@ -52,13 +52,15 @@ public class InvoiceRequestDto {
 
     @AssertTrue(message = "periodFrom は periodTo 以前の日付で指定してください")
     private boolean isValidPeriod() {
-        if (periodFrom == null || periodTo == null) return true;
-        return periodFrom.isAfter(periodTo);
+        if (periodFrom == null || periodTo == null)
+            return true;
+        return periodTo.isAfter(periodFrom);
     }
 
     @AssertTrue(message = "amountFrom は amountTo 以下で指定してください")
     private boolean isValidAmount() {
-        if (amountFrom == null || amountTo == null) return true;
+        if (amountFrom == null || amountTo == null)
+            return true;
         return amountFrom <= amountTo;
     }
 
