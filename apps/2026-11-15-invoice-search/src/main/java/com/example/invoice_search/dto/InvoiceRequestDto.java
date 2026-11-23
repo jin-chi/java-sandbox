@@ -63,18 +63,4 @@ public class InvoiceRequestDto {
             return true;
         return amountFrom <= amountTo;
     }
-
-    public boolean isEmpty() {
-        return !StringUtils.hasText(companyName)
-                && CollectionUtils.isEmpty(categories)
-                && amountFrom == null
-                && amountTo == null
-                && periodFrom == null
-                && periodTo == null
-                && !StringUtils.hasText(companyName)
-                && grade == null
-                && (excludeVoided == null || !excludeVoided)
-                && !StringUtils.hasText(keyword)
-                && (hasFailedPayment == null || !hasFailedPayment);
-    }
 }
