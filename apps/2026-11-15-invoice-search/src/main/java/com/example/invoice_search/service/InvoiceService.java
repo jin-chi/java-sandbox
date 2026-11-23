@@ -25,7 +25,7 @@ public class InvoiceService {
     public PageResponse<InvoiceResponseDto> searchInvoices(InvoiceRequestDto req, Pageable pageable) {
 
         Specification<Invoice> spec = InvoiceSpecifications.containsInvoiceNumber(req.getInvoiceNumber())
-                .and(InvoiceSpecifications.inCategory(req.getCategories())
+                .and(InvoiceSpecifications.inCategory(req.getCategories()))
                 .and(InvoiceSpecifications.greaterThanOrEqualAmount(req.getAmountFrom()))
                 .and(InvoiceSpecifications.lessThanOrEqualAmount(req.getAmountTo()))
                 .and(InvoiceSpecifications.greaterThanOrEqualDueOn(req.getPeriodFrom()))
@@ -34,7 +34,7 @@ public class InvoiceService {
                 .and(InvoiceSpecifications.hasGrade(req.getGrade()))
                 .and(InvoiceSpecifications.isExcludeVoided(req.getExcludeVoided()))
                 .and(InvoiceSpecifications.containsKeyword(req.getKeyword()))
-                .and(InvoiceSpecifications.hasFailedPayment(req.getHasFailedPayment())));
+                .and(InvoiceSpecifications.hasFailedPayment(req.getHasFailedPayment()));
 
         Page<Invoice> page = invoiceRepo.findAll(spec, pageable);
 
