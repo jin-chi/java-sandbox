@@ -30,7 +30,6 @@ public class Payment {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "invoice_id", nullable = false)
-    @Column(nullable = false)
     private Invoice invoice;
 
     @Enumerated(EnumType.STRING)
