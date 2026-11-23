@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class InvoiceService {
 
     private final InvoiceRepository invoiceRepo;
@@ -42,7 +43,6 @@ public class InvoiceService {
         return PageResponse.from(page.map(InvoiceResponseDto::from));
     }
 
-    @Transactional(readOnly = true)
     public InvoiceResponseDto getInvoice(Long id) {
         Invoice invoice = invoiceRepo.findById(id)
                 .orElseThrow(() -> new InvoiceNotFoundException("指定された請求書が見つかりませんでした"));
