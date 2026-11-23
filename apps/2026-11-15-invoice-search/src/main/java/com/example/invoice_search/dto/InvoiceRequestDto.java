@@ -20,7 +20,7 @@ import lombok.Setter;
 @Setter
 public class InvoiceRequestDto {
 
-    @Size(min = 1, max = 100, message = "1〜50文字で指定してください")
+    @Size(min = 1, max = 50, message = "1〜50文字で指定してください")
     private String invoiceNumber;
 
     @Size(min = 1, max = 4, message = "1〜4件で指定してください")
@@ -38,14 +38,14 @@ public class InvoiceRequestDto {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate periodTo;
 
-    @Size(min = 1, max = 100, message = "1〜50文字で指定してください")
+    @Size(min = 1, max = 50, message = "1〜50文字で指定してください")
     private String companyName;
 
     private Grade grade;
 
     private Boolean excludeVoided;
 
-    @Size(min = 1, max = 100, message = "1〜50文字で指定してください")
+    @Size(min = 1, max = 50, message = "1〜50文字で指定してください")
     private String keyword;
 
     private Boolean hasFailedPayment;
