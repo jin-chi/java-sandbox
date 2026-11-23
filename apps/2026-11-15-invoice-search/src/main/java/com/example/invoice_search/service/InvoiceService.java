@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.invoice_search.dto.InvoiceRequestDto;
 import com.example.invoice_search.dto.InvoiceResponseDto;
@@ -41,6 +42,7 @@ public class InvoiceService {
         return PageResponse.from(page.map(InvoiceResponseDto::from));
     }
 
+    @Transactional(readOnly = true)
     public InvoiceResponseDto getInvoice(Long id) {
         Invoice invoice = invoiceRepo.findById(id)
                 .orElseThrow(() -> new InvoiceNotFoundException("指定された請求書が見つかりませんでした"));
