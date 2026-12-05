@@ -11,6 +11,7 @@ import com.example.transfer_practice.entity.Account;
 import com.example.transfer_practice.entity.Transfer;
 import com.example.transfer_practice.entity.TransferStatus;
 import com.example.transfer_practice.exception.AccountNotFoundException;
+import com.example.transfer_practice.exception.InsufficientBalanceException;
 import com.example.transfer_practice.exception.TransferNotFoundException;
 import com.example.transfer_practice.repository.AccountRepository;
 import com.example.transfer_practice.repository.TransferRepository;
@@ -37,6 +38,11 @@ public class TransferService {
                 .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりませんでした"));
         Account toAccount = accountRepository.findById(req.getToAccountId())
                 .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりません"));
+
+        // 残高チェック
+        if (fromAccount.getBalance() - req.getAmount() < 0) {
+            throw new InsufficientBalanceException("残高が不足しています");
+        }
 
         fromAccount.setBalance(fromAccount.getBalance() - req.getAmount());
         toAccount.setBalance(toAccount.getBalance() + req.getAmount());
