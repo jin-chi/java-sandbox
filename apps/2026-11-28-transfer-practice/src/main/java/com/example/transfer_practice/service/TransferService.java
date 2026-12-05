@@ -1,11 +1,18 @@
 package com.example.transfer_practice.service;
 
+import java.time.LocalDateTime;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.transfer_practice.dto.TransferRequestDto;
 import com.example.transfer_practice.dto.TransferResponseDto;
+import com.example.transfer_practice.entity.Account;
 import com.example.transfer_practice.entity.Transfer;
+import com.example.transfer_practice.entity.TransferStatus;
+import com.example.transfer_practice.exception.AccountNotFoundException;
 import com.example.transfer_practice.exception.TransferNotFoundException;
+import com.example.transfer_practice.repository.AccountRepository;
 import com.example.transfer_practice.repository.TransferRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -16,10 +23,32 @@ import lombok.RequiredArgsConstructor;
 public class TransferService {
 
     private final TransferRepository transferRepository;
+    private final AccountRepository accountRepository;
 
     public TransferResponseDto getTransfer(Long id) {
         Transfer transfer = transferRepository.findBy(id)
                 .orElseThrow(() -> new TransferNotFoundException("指定された送金履歴が見つかりませんでした"));
+        return TransferResponseDto.from(transfer);
+    }
+
+    @Transactional
+    public TransferResponseDto registerTransfer(TransferRequestDto req) {
+        Account fromAccount = accountRepository.findById(req.getFromAccountId())
+                .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりませんでした"));
+        Account toAccount = accountRepository.findById(req.getToAccountId())
+                .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりません"));
+
+        fromAccount.setBalance(fromAccount.getBalance() - req.getAmount());
+        toAccount.setBalance(toAccount.getBalance() + req.getAmount());
+
+        Transfer transfer = transferRepository.save(Transfer.builder()
+                .fromAccount(fromAccount)
+                .toAccount(toAccount)
+                .amount(req.getAmount())
+                .status(TransferStatus.COMPLETE)
+                .executedAt(LocalDateTime.now())
+                .build());
+
         return TransferResponseDto.from(transfer);
     }
 }
