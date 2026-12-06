@@ -60,6 +60,7 @@ public class TransferService {
                     .amount(req.getAmount())
                     .status(TransferStatus.FAILED)
                     .executedAt(LocalDateTime.now().truncatedTo(ChronoUnit.MICROS))
+                    .failureReason("残高不足")
                     .build());
             throw new InsufficientBalanceException("残高が不足しています");
         }
