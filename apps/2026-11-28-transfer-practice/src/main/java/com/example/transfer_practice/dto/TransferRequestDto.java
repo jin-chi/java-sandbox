@@ -10,13 +10,13 @@ import lombok.Setter;
 @Setter
 public class TransferRequestDto {
 
-    @NotNull(message = "必須指定の項目です")
+    @NotNull(message = "必須の指定項目です")
     private Long fromAccountId;
 
-    @NotNull(message = "必須指定の項目です")
+    @NotNull(message = "必須の指定項目です")
     private Long toAccountId;
 
-    @NotNull(message = "必須指定の項目です")
+    @NotNull(message = "必須の指定項目です")
     @Min(value = 1, message = "1以上の値を指定してください")
     private Long amount;
 
