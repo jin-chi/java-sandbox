@@ -34,9 +34,9 @@ public class TransferService {
 
     @Transactional(noRollbackFor = InsufficientBalanceException.class)
     public TransferResponseDto registerTransfer(TransferRequestDto req) {
-        Account fromAccount = accountRepository.findById(req.getFromAccountId())
+        Account fromAccount = accountRepository.findByIdForUpdate(req.getFromAccountId())
                 .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりませんでした"));
-        Account toAccount = accountRepository.findById(req.getToAccountId())
+        Account toAccount = accountRepository.findByIdForUpdate(req.getToAccountId())
                 .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりません"));
 
         Transfer transfer;
