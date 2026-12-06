@@ -10,17 +10,17 @@ import lombok.Setter;
 @Setter
 public class TransferRequestDto {
 
-    @NotNull(message = "必須の項目です")
+    @NotNull(message = "必須指定の項目です")
     private Long fromAccountId;
 
-    @NotNull(message = "必須の項目です")
+    @NotNull(message = "必須指定の項目です")
     private Long toAccountId;
 
-    @NotNull(message = "必須の項目です")
+    @NotNull(message = "必須指定の項目です")
     @Min(value = 1, message = "1以上の値を指定してください")
     private Long amount;
 
-    @AssertTrue(message = "同じ id は指定できません")
+    @AssertTrue(message = "送金元と送金先に同じ口座を指定できません")
     private boolean isIdValid() {
         if (fromAccountId == null || toAccountId == null) return true;
         return !fromAccountId.equals(toAccountId);
