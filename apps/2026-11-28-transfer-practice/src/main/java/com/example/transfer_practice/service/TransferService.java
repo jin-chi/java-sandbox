@@ -34,10 +34,20 @@ public class TransferService {
 
     @Transactional(noRollbackFor = InsufficientBalanceException.class)
     public TransferResponseDto registerTransfer(TransferRequestDto req) {
-        Account fromAccount = accountRepository.findByIdForUpdate(req.getFromAccountId())
+
+        Long fromAccountId = req.getFromAccountId();
+        Long toAccountId = req.getToAccountId();
+
+        Long firstAccountId = fromAccountId > toAccountId ? toAccountId : fromAccountId;
+        Long secondAccountId = fromAccountId > toAccountId ? fromAccountId : toAccountId;
+
+        Account firstAccount = accountRepository.findByIdForUpdate(firstAccountId)
                 .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりませんでした"));
-        Account toAccount = accountRepository.findByIdForUpdate(req.getToAccountId())
-                .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりません"));
+        Account secondAccount = accountRepository.findByIdForUpdate(secondAccountId)
+                .orElseThrow(() -> new AccountNotFoundException("指定された口座が見つかりませんでした"));
+
+        Account fromAccount = firstAccount.getId().equals(fromAccountId) ? firstAccount : secondAccount;
+        Account toAccount = firstAccount.getId().equals(toAccountId) ? firstAccount : secondAccount;
 
         Transfer transfer;
 
@@ -60,7 +70,7 @@ public class TransferService {
                 .fromAccount(fromAccount)
                 .toAccount(toAccount)
                 .amount(req.getAmount())
-                .status(TransferStatus.COMPLETE)
+                .status(TransferStatus.COMPLETED)
                 .executedAt(LocalDateTime.now())
                 .build());
 
