@@ -28,7 +28,7 @@ public class TransferService {
     private final AccountRepository accountRepository;
 
     public TransferResponseDto getTransfer(Long id) {
-        Transfer transfer = transferRepository.findBy(id)
+        Transfer transfer = transferRepository.findById(id)
                 .orElseThrow(() -> new TransferNotFoundException("指定された送金履歴が見つかりませんでした"));
         return TransferResponseDto.from(transfer);
     }
