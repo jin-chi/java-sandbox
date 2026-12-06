@@ -50,8 +50,6 @@ public class TransferService {
         Account fromAccount = firstAccount.getId().equals(fromAccountId) ? firstAccount : secondAccount;
         Account toAccount = firstAccount.getId().equals(toAccountId) ? firstAccount : secondAccount;
 
-        Transfer transfer;
-
         // 残高チェック
         if (fromAccount.getBalance() - req.getAmount() < 0) {
             transferRepository.save(Transfer.builder()
@@ -68,7 +66,7 @@ public class TransferService {
         fromAccount.setBalance(fromAccount.getBalance() - req.getAmount());
         toAccount.setBalance(toAccount.getBalance() + req.getAmount());
 
-        transfer = transferRepository.save(Transfer.builder()
+        Transfer transfer = transferRepository.save(Transfer.builder()
                 .fromAccount(fromAccount)
                 .toAccount(toAccount)
                 .amount(req.getAmount())
