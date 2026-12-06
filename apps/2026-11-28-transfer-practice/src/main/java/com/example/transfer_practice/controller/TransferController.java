@@ -1,5 +1,7 @@
 package com.example.transfer_practice.controller;
 
+import java.net.URI;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,6 +31,7 @@ public class TransferController {
 
     @PostMapping
     public ResponseEntity<TransferResponseDto> transfer(@RequestBody @Valid TransferRequestDto req) {
-        return ResponseEntity.ok(transferService.registerTransfer(req));
+        TransferResponseDto res = transferService.registerTransfer(req);
+        return ResponseEntity.created(URI.create("/transfers/" + res.id())).body(res);
     }
 }
