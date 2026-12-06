@@ -1,6 +1,7 @@
 package com.example.transfer_practice.service;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,7 +59,7 @@ public class TransferService {
                     .toAccount(toAccount)
                     .amount(req.getAmount())
                     .status(TransferStatus.FAILED)
-                    .executedAt(LocalDateTime.now())
+                    .executedAt(LocalDateTime.now().truncatedTo(ChronoUnit.MICROS))
                     .build());
             throw new InsufficientBalanceException("残高が不足しています");
         }
@@ -71,7 +72,7 @@ public class TransferService {
                 .toAccount(toAccount)
                 .amount(req.getAmount())
                 .status(TransferStatus.COMPLETED)
-                .executedAt(LocalDateTime.now())
+                .executedAt(LocalDateTime.now().truncatedTo(ChronoUnit.MICROS))
                 .build());
 
         return TransferResponseDto.from(transfer);
